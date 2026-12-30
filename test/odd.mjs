@@ -3,7 +3,7 @@ import { homedir } from 'node:os';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 const { chromium } = await import(homedir() + '/tools/shot/node_modules/playwright/index.mjs');
-const out = process.argv[2], docs = new URL('../docs/', import.meta.url);
+const out = process.argv[2] || '/tmp/say-it-back', docs = new URL('../docs/', import.meta.url);
 const type = { html: 'text/html', css: 'text/css', mjs: 'text/javascript', woff2: 'font/woff2' };
 const srv = createServer(async (q, r) => {
   const p = q.url === '/' ? 'index.html' : q.url.slice(1);
