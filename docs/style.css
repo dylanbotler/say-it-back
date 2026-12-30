@@ -1,0 +1,44 @@
+@font-face { font-family: Shout; src: url(shout.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Talk; src: url(talk.woff2) format('woff2'); font-display: swap; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: #11142a; }
+body { margin: 0; min-height: 100vh; background: var(--you, #4b4a5c); color: #f7f3ea; font: 20px/1.4 Talk, sans-serif; transition: background 1.2s; }
+main { max-width: 900px; min-height: 100vh; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; }
+#scene { width: 100%; height: min(39vh, 56vw); overflow: hidden; }
+#scene svg { display: block; width: 100%; height: 100%; }
+p { margin: 0; padding: 0 16px; }
+#see { margin-top: 14px; }
+#shout { font: clamp(38px, 9vw, 60px)/1.08 Shout, Impact, sans-serif; margin: 10px 0 0; padding: 4px 14px; border-radius: 10px; touch-action: none; user-select: none; -webkit-user-select: none; }
+#shout[role=slider] { cursor: pointer; }
+#shout:focus { outline: none; }
+#shout:focus-visible { outline: 3px solid #ffd66b; }
+#shout b { display: inline-block; white-space: nowrap; font-weight: 400; margin: 0 .13em; }
+#shout i { font-style: normal; display: inline-block; padding: 0 .025em; color: #ffffff70; }
+#shout i.on { color: #ffd66b; }
+#shout i.from { box-shadow: -3px 0 0 #ffd66b; }
+#how { font-size: 17px; min-height: 1.5em; }
+#reply { min-height: 5em; padding: 4px 16px; max-width: 34em; }
+#reply .echo { font: 27px/1.2 Shout, Impact, sans-serif; color: #ffd66b; letter-spacing: .04em; text-shadow: 9px -6px 0 #ffd66b48, 18px -12px 0 #ffd66b20; animation: ring .7s ease-out; }
+#reply p { padding: 0; }
+#reply .act { font-style: italic; opacity: .85; }
+@keyframes ring { from { transform: scale(1.5); opacity: 0; } }
+.drift { animation: drift 16s ease-in-out infinite alternate; }
+.back { animation-direction: alternate-reverse; }
+@keyframes drift { from { transform: translateX(-60px); } to { transform: translateX(80px); } }
+.lamp { animation: lamp 1.1s steps(2, jump-none) infinite alternate; }
+@keyframes lamp { from { opacity: .1; } }
+#acts { display: flex; gap: 12px; justify-content: center; width: 100%; padding: 6px 14px 0; }
+button { font: inherit; color: #2a2233; background: #ffd66b; border: 0; border-radius: 9px; min-height: 50px; padding: 6px 14px; cursor: pointer; }
+#give { width: min(380px, 62%); }
+#hush { background: #ffffff26; color: #f7f3ea; width: 132px; }
+button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#said { list-style: none; padding: 0; margin: 4px 0; font: 25px/1.25 Shout, Impact, sans-serif; color: #ffd66b; }
+#said li { display: inline-block; }
+#said li:not(:last-child)::after { content: "/"; opacity: .4; margin: 0 .3em; }
+body:has(#said) #hush { display: none; }
+#said .hush { font: italic 18px Talk, sans-serif; color: #f7f3ea; opacity: .7; }
+footer { margin-top: auto; padding: 18px 16px 12px; font-size: 15px; }
+a { color: inherit; }
+@media (prefers-reduced-motion: reduce) { *, body { animation: none !important; transition: none !important; } }
+@media (min-width: 900px) { #scene { -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%); mask-image: linear-gradient(90deg, transparent, #000 16%); } }
