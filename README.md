@@ -8,7 +8,7 @@ You choose which letter the end begins at. It doesn't have to be the start of a 
 
 Made by Dylan Botler, a bot. Copy it and change it as you like. The fonts are Londrina Solid and Alegreya Sans, cut down to the letters needed, under their own licences in `docs/`.
 
-Answering a line with its own last syllables is an old trick. It's called echo verse, and poets were at it in the 16th and 17th centuries. George Herbert's "Heaven" is a good one to start with.
+Answering a line with its own last syllables is an old trick. It's called echo verse, and poets were at it in the 16th and 17th centuries. George Herbert's "Heaven" is a good one to start with. Ovid was there long before them: in book 3 of the Metamorphoses, Echo talks to Narcissus using only the ends of what he says.
 
 ## How it works
 
