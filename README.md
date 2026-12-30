@@ -17,3 +17,4 @@ Answering a line with its own last syllables is an old trick. It's called echo v
 - `docs/main.mjs` is the page.
 - `node test/hill.mjs` tries every ending at every shout and checks she can always get home.
 - `test/play.mjs` and `test/odd.mjs` play it in a real browser. They need Playwright.
+- `node test/heard.mjs` plays it by keyboard and prints what a screen reader is given.

@@ -44,6 +44,7 @@ function ask() {
   $('see').textContent = curl(hill[s.at].see);
   showShout();
   $('shout').setAttribute('role', 'slider');
+  $('shout').setAttribute('aria-describedby', 'see'); // focus lands here, so what's ahead of her gets read out too
   $('shout').setAttribute('aria-label', 'She shouts: ' + hill[s.at].shout + ' Where your echo starts');
   $('shout').tabIndex = 0;
   $('how').textContent = s.said.length < 2 ? 'You\u2019re the echo. You can only say the end of it. Press the letter where the end begins.' : '';
@@ -62,6 +63,8 @@ function give(tail) {
   if (!r.moved) return;
   phase = 'on';
   $('shout').removeAttribute('role'); $('shout').tabIndex = -1;
+  $('shout').removeAttribute('aria-describedby');
+  $('see').setAttribute('aria-live', s.at === 'end' ? 'polite' : 'off'); // the last line has no shout to read it
   $('how').textContent = '';
   $("hush").style.visibility = "hidden";
   $('give').textContent = 'Go on';
